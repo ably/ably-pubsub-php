@@ -1,5 +1,26 @@
 # Change Log
 
+## [1.1.13](https://github.com/ably/ably-pubsub-php/tree/1.1.13) (2026-12-16)
+
+[Full Changelog](https://github.com/ably/ably-pubsub-php/compare/1.1.12...1.1.13)
+
+`rybakit/msgpack` is now constrained to `>=0.9.1 <0.12`. msgpack 0.12.0
+removed `MessagePack\PackOptions`, which this library uses for msgpack
+requests (the default protocol). On 64-bit PHP 8.2+, a fresh install resolved
+0.12.0 and those requests failed with
+`Class "MessagePack\PackOptions" not found`. PHP 8.1 and earlier resolve
+msgpack 0.9.2 and were not affected. A project that already has 0.12.0
+locked moves back to 0.11 with
+`composer update ably/ably-php rybakit/msgpack`.
+
+**Fixed bugs:**
+
+- rybakit/msgpack 0.12.0 breaks msgpack requests: "Class MessagePack\PackOptions not found" on fresh installs (PHP 8.2+) [\#239](https://github.com/ably/ably-pubsub-php/issues/239)
+
+**Merged pull requests:**
+
+- Cap rybakit/msgpack below 0.12 (>=0.9.1 <0.12) [\#241](https://github.com/ably/ably-pubsub-php/pull/241) ([sacOO7](https://github.com/sacOO7))
+
 ## [1.1.12](https://github.com/ably/ably-php/tree/1.1.12) (2026-06-23)
 
 [Full Changelog](https://github.com/ably/ably-php/compare/1.1.11...1.1.12)
