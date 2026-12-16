@@ -1,5 +1,30 @@
 # Change Log
 
+## [2.0.2](https://github.com/ably/ably-pubsub-php/tree/2.0.2) (2026-12-16)
+
+[Full Changelog](https://github.com/ably/ably-pubsub-php/compare/2.0.1...2.0.2)
+
+`rybakit/msgpack` is now constrained to `>=0.9.1 <0.12`. msgpack 0.12.0
+removed `MessagePack\PackOptions`, which this library uses for msgpack
+requests (the default protocol). On 64-bit PHP 8.2+, a fresh install resolved
+0.12.0 and those requests failed with
+`Class "MessagePack\PackOptions" not found`. PHP 8.1 resolves msgpack 0.9.2
+and was not affected. A project that already has 0.12.0 locked moves back
+to 0.11 with
+`composer update ably/pubsub-server rybakit/msgpack`.
+
+This release also removes a `return` statement from the `PubSubHttpClient`
+constructor, which PHP 8.6 reports as deprecated.
+
+**Fixed bugs:**
+
+- rybakit/msgpack 0.12.0 breaks msgpack requests: "Class MessagePack\PackOptions not found" on fresh installs (PHP 8.2+) [\#239](https://github.com/ably/ably-pubsub-php/issues/239)
+
+**Merged pull requests:**
+
+- Cap rybakit/msgpack below 0.12 (>=0.9.1 <0.12) [\#240](https://github.com/ably/ably-pubsub-php/pull/240) ([sacOO7](https://github.com/sacOO7))
+- Remove return statement in PubSubHttpClient constructor [\#234](https://github.com/ably/ably-pubsub-php/pull/234) ([crynobone](https://github.com/crynobone))
+
 ## [2.0.1](https://github.com/ably/ably-pubsub-php/tree/2.0.1) (2026-11-25)
 
 [Full Changelog](https://github.com/ably/ably-pubsub-php/compare/2.0.0...2.0.1)
